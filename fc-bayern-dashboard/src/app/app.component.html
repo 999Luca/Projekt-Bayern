@@ -1,0 +1,34 @@
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * The content below * * * * * * * * * * * -->
+<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * -->
+<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * Delete the template below * * * * * * * * * -->
+<!-- * * * * * * * to get started with your project! * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+
+<div class="app-shell">
+  <app-header></app-header>
+
+  <main class="app-main">
+    <router-outlet />
+  </main>
+
+  <footer class="app-footer">
+    <div class="app-footer__brand">
+      <img class="app-footer__crest" [src]="crestSrc" (error)="onCrestError()" alt="FC Bayern Wappen" />
+      <div>
+        <strong>FC Bayern Fan Dashboard</strong>
+        <p>{{ title }} · Matchday Analytics & Team Pulse</p>
+      </div>
+    </div>
+
+    <div class="app-footer__links">
+      <a routerLink="/">Home</a>
+      <a routerLink="/team">Team</a>
+      <a routerLink="/matches">Matches</a>
+    </div>
+
+    <div class="app-footer__meta">Built with Angular · Mia san mia</div>
+  </footer>
+</div>

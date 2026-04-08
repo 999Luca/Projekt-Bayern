@@ -1,0 +1,312 @@
+<section class="home">
+	<section class="home__hero">
+		<div class="home__hero-copy">
+			<p class="home__eyebrow">Mia san mia · Saison 2025/26</p>
+			<h1 class="home__headline">Dein FC Bayern Fan Dashboard</h1>
+			<p class="home__subline">
+				Alle relevanten Infos für Fans: Form, Match Center, Kader-Insights,
+				Tabelle und Club-Updates auf einer Seite.
+			</p>
+			<div class="home__hero-chips">
+				<span class="home__chip">Platz {{ teamStats.position }}</span>
+				<span class="home__chip">{{ teamStats.points }} Punkte</span>
+				<span class="home__chip">Nächstes Spiel: {{ nextMatch.opponent }}</span>
+			</div>
+
+			<div class="home__spotlight">
+				<div class="home__spotlight-image-wrap">
+					<img class="home__spotlight-image" [src]="playerImageUrl(heroSpotlight)" [alt]="heroSpotlight.name" />
+				</div>
+				<div>
+					<p class="home__spotlight-label">Spotlight Player</p>
+					<strong class="home__spotlight-name">#{{ heroSpotlight.number }} {{ heroSpotlight.name }}</strong>
+					<p class="home__spotlight-meta">{{ heroSpotlight.position }} · Form {{ heroSpotlight.formIndex }}/10</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="home__hero-card">
+			<p class="home__hero-label">Performance Snapshot</p>
+			<div class="home__hero-row">
+				<div class="home__hero-position">{{ teamStats.position }}.</div>
+				<div>
+					<div class="home__hero-meta">{{ teamStats.competition }}</div>
+					<div class="home__hero-record">
+						{{ teamStats.wins }}S · {{ teamStats.draws }}U · {{ teamStats.losses }}N ·
+						{{ teamStats.goals }} · {{ teamStats.points }} Pkt
+					</div>
+				</div>
+			</div>
+			<div class="home__hero-kpis">
+				<div>
+					<span>xG</span>
+					<strong>{{ teamStats.xG | number:'1.2-2' }}</strong>
+				</div>
+				<div>
+					<span>Ballbesitz</span>
+					<strong>{{ teamStats.possession }}%</strong>
+				</div>
+				<div>
+					<span>Passquote</span>
+					<strong>{{ teamStats.passAccuracy }}%</strong>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="home__grid">
+		<section class="home__panel">
+			<header class="home__panel-header">
+				<h2>Team Overview</h2>
+				<p>Formtrend, Qualität im Ballbesitz und Defensivstabilität.</p>
+			</header>
+			<div class="home__stats-grid">
+				<div class="home__stat">
+					<span class="home__stat-label">Spiele</span>
+					<span class="home__stat-value">{{ teamStats.games }}</span>
+					<span class="home__stat-sub">Saison {{ teamStats.season }}</span>
+				</div>
+				<div class="home__stat">
+					<span class="home__stat-label">Bilanz</span>
+					<span class="home__stat-value">
+						{{ teamStats.wins }}&nbsp;S · {{ teamStats.draws }}&nbsp;U ·
+						{{ teamStats.losses }}&nbsp;N
+					</span>
+					<span class="home__stat-sub">{{ teamStats.goals }} Tore</span>
+				</div>
+				<div class="home__stat">
+					<span class="home__stat-label">Punkte</span>
+					<span class="home__stat-value">{{ teamStats.points }}</span>
+					<span class="home__stat-sub">Ø {{ (teamStats.points / teamStats.games) | number:'1.2-2' }} Pkt/Spiel</span>
+				</div>
+				<div class="home__stat home__stat--row">
+					<div>
+						<span class="home__stat-label">Form (letzte 5)</span>
+						<div class="home__form-dots">
+							<span
+								class="home__form-dot"
+								*ngFor="let result of teamStats.formLastFive"
+								[attr.data-outcome]="result"
+							></span>
+						</div>
+					</div>
+					<div>
+						<span class="home__stat-label">Zu-Null-Spiele</span>
+						<span class="home__stat-value">{{ teamStats.cleanSheets }}</span>
+					</div>
+				</div>
+				<div class="home__stat">
+					<span class="home__stat-label">Pressing-Index</span>
+					<span class="home__stat-value">{{ teamStats.pressing }}</span>
+					<span class="home__stat-sub">PPDA-orientierter interner Wert</span>
+				</div>
+			</div>
+		</section>
+
+		<section class="home__panel">
+			<header class="home__panel-header home__panel-header--row">
+				<div>
+					<h2>Squad Spotlight</h2>
+					<p>Schlüsselspieler mit direktem Impact auf Output und Spielkontrolle.</p>
+				</div>
+			</header>
+
+			<div class="home__players-grid">
+				<app-player-card
+					*ngFor="let player of players; let i = index"
+					[name]="player.name"
+					[position]="player.position"
+					[number]="player.number"
+					[role]="player.role"
+					[nationality]="player.nationality"
+					[age]="player.age"
+					[goals]="player.goals"
+					[assists]="player.assists"
+					[formIndex]="player.formIndex"
+					[imageUrl]="playerImageUrl(player)"
+					(openDetails)="openPlayerDetails(i)"
+				></app-player-card>
+			</div>
+		</section>
+	</section>
+
+	<section class="home__matches">
+		<section class="home__panel home__next-match">
+			<header class="home__panel-header home__panel-header--row">
+				<div>
+					<h2>Match Center</h2>
+					<p>
+						{{ nextMatch.competition }} · Spieltag {{ nextMatch.matchday }} ·
+						{{ nextMatch.home ? 'Heimspiel' : 'Auswärtsspiel' }}
+					</p>
+				</div>
+				<span class="home__tag">Topspiel</span>
+			</header>
+
+			<div class="home__match-row">
+				<div class="home__club home__club--fcb">FC Bayern</div>
+				<div class="home__vs">vs</div>
+				<div class="home__club home__club--opponent">{{ nextMatch.opponent }}</div>
+			</div>
+
+			<div class="home__match-meta">
+				<span>{{ nextMatch.date }}</span>
+				<span>·</span>
+				<span>{{ nextMatch.time }}</span>
+				<span>·</span>
+				<span>{{ nextMatch.venue }}</span>
+				<span>·</span>
+				<span>Übertragung: {{ nextMatch.broadcast }}</span>
+			</div>
+			<p class="home__match-story">{{ nextMatch.story }}</p>
+		</section>
+
+		<section class="home__panel home__matchlist">
+			<header class="home__panel-header">
+				<div>
+					<h2>Spielplan</h2>
+					<p>Letzte Ergebnisse und anstehende Partien.</p>
+				</div>
+			</header>
+
+			<div class="home__matchlist-columns">
+				<div>
+					<h3 class="home__matchlist-heading">Letzte Spiele</h3>
+					<ul class="home__matchlist-list">
+						<li
+							*ngFor="let match of recentMatches"
+							class="home__matchlist-item"
+							[attr.data-outcome]="match.outcome"
+							(click)="openMatchDetails(match, 'recent')"
+							role="button"
+							tabindex="0"
+							(keyup.enter)="openMatchDetails(match, 'recent')"
+						>
+							<div class="home__matchlist-main">
+								<span class="home__matchlist-result">{{ match.result }}</span>
+								<span class="home__matchlist-opponent">vs {{ match.opponent }}</span>
+							</div>
+							<div class="home__matchlist-meta">
+								<span>{{ match.competition }}</span>
+								<span>·</span>
+								<span>{{ match.date }}</span>
+							</div>
+						</li>
+					</ul>
+				</div>
+				<div>
+					<h3 class="home__matchlist-heading">Kommende Spiele</h3>
+					<ul class="home__matchlist-list">
+						<li
+							*ngFor="let match of upcomingMatches"
+							class="home__matchlist-item home__matchlist-item--upcoming"
+							(click)="openMatchDetails(match, 'upcoming')"
+							role="button"
+							tabindex="0"
+							(keyup.enter)="openMatchDetails(match, 'upcoming')"
+						>
+							<div class="home__matchlist-main">
+								<span class="home__matchlist-opponent">vs {{ match.opponent }}</span>
+							</div>
+							<div class="home__matchlist-meta">
+								<span>{{ match.competition }}</span>
+								<span>·</span>
+								<span>{{ match.date }}</span>
+								<span>·</span>
+								<span>{{ match.time }} Uhr</span>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+	</section>
+
+	<section class="home__grid home__grid--bottom">
+		<section class="home__panel">
+			<header class="home__panel-header home__panel-header--row">
+				<div>
+					<h2>League Snapshot</h2>
+					<p>Top 6 der Liga mit Fokus auf Titelrennen und UCL-Plätze.</p>
+				</div>
+			</header>
+
+			<table class="home__table">
+				<thead>
+					<tr>
+						<th>#</th>
+						<th>Team</th>
+						<th>Sp</th>
+						<th>TD</th>
+						<th>Pkt</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr *ngFor="let row of leagueTable" [class.home__table-row--fcb]="row.team === 'FC Bayern'">
+						<td>{{ row.rank }}</td>
+						<td>{{ row.team }}</td>
+						<td>{{ row.games }}</td>
+						<td>{{ row.goalDiff > 0 ? '+' : '' }}{{ row.goalDiff }}</td>
+						<td>{{ row.points }}</td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+
+		<section class="home__panel">
+			<header class="home__panel-header home__panel-header--row">
+				<div>
+					<h2>Club Updates</h2>
+					<p>Kurze News-Bausteine für die aktuelle Woche.</p>
+				</div>
+			</header>
+
+			<div class="home__news-grid">
+				<article class="home__news-item" *ngFor="let item of newsItems">
+					<span class="home__news-tag">{{ item.tag }}</span>
+					<h3>{{ item.title }}</h3>
+					<p>{{ item.text }}</p>
+				</article>
+			</div>
+		</section>
+	</section>
+
+	<div class="home__overlay" *ngIf="selectedPlayer" (click)="closePlayerDetails()">
+		<section class="home__modal" (click)="$event.stopPropagation()">
+			<button class="home__modal-close" (click)="closePlayerDetails()" aria-label="Spieler-Popup schließen">×</button>
+			<button class="home__modal-nav" (click)="showPreviousPlayer()" aria-label="Vorheriger Spieler">‹</button>
+			<div class="home__modal-player" *ngIf="selectedPlayer as player">
+				<img [src]="playerImageUrl(player)" [alt]="player.name" class="home__modal-image" />
+				<div>
+					<p class="home__modal-eyebrow">Player Focus</p>
+					<h3>#{{ player.number }} {{ player.name }}</h3>
+					<p>{{ player.position }} · {{ player.nationality }} · {{ player.age }} Jahre</p>
+					<div class="home__modal-stats">
+						<span>Tore: <strong>{{ player.goals }}</strong></span>
+						<span>Assists: <strong>{{ player.assists }}</strong></span>
+						<span>Form: <strong>{{ player.formIndex }}/10</strong></span>
+					</div>
+				</div>
+			</div>
+			<button class="home__modal-nav" (click)="showNextPlayer()" aria-label="Nächster Spieler">›</button>
+		</section>
+	</div>
+
+	<div class="home__overlay" *ngIf="selectedMatch" (click)="closeMatchDetails()">
+		<section class="home__modal home__modal--match" (click)="$event.stopPropagation()">
+			<button class="home__modal-close" (click)="closeMatchDetails()" aria-label="Match-Popup schließen">×</button>
+			<div *ngIf="selectedMatch as match">
+				<p class="home__modal-eyebrow">Match Analysis</p>
+				<h3>{{ match.title }}</h3>
+				<p>{{ match.storyline }}</p>
+				<div class="home__modal-stats" *ngIf="match.possession || match.xg">
+					<span *ngIf="match.possession">Ballbesitz: <strong>{{ match.possession }}</strong></span>
+					<span *ngIf="match.xg">xG: <strong>{{ match.xg }}</strong></span>
+				</div>
+				<ul class="home__moments">
+					<li *ngFor="let moment of match.keyMoments">{{ moment }}</li>
+				</ul>
+			</div>
+		</section>
+	</div>
+</section>

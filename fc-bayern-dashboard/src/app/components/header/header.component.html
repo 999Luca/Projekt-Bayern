@@ -1,0 +1,17 @@
+<header class="header">
+	<div class="header__brand">
+		<img class="header__crest" [src]="crestSrc" (error)="onCrestError()" alt="FC Bayern Wappen" />
+		<div class="header__titles">
+			<span class="header__club">FC Bayern München</span>
+			<span class="header__app">Fan Dashboard Pro</span>
+		</div>
+	</div>
+
+	<nav class="header__nav">
+		<a class="header__link" routerLink="/" routerLinkActive="header__link--active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+		<a class="header__link" routerLink="/team" routerLinkActive="header__link--active">Team</a>
+		<a class="header__link" routerLink="/matches" routerLinkActive="header__link--active">Matches</a>
+	</nav>
+
+	<div class="header__chip">Mia san mia</div>
+</header>

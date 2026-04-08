@@ -1,0 +1,96 @@
+<section class="matches">
+  <header class="matches__hero">
+    <div>
+      <p class="matches__eyebrow">Match Center</p>
+      <h1>Spielplan, Ergebnisse und Wettbewerbsfilter</h1>
+      <p>
+        Vollständiger Blick auf kommende Partien und Resultate mit schnellen
+        Wettbewerbsfiltern. Datenstand: {{ lastUpdated }}.
+      </p>
+    </div>
+    <div class="matches__kpis">
+      <article>
+        <span>Letzte Bilanz</span>
+        <strong>{{ recentRecord }}</strong>
+      </article>
+      <article>
+        <span>Kommende Spiele</span>
+        <strong>{{ upcomingMatches.length }}</strong>
+      </article>
+      <article>
+        <span>Letzte Spiele</span>
+        <strong>{{ recentMatches.length }}</strong>
+      </article>
+    </div>
+  </header>
+
+  <section class="matches__filters">
+    <button
+      *ngFor="let filter of filters"
+      type="button"
+      [class.matches__filter--active]="activeFilter === filter"
+      (click)="setFilter(filter)"
+    >
+      {{ filter }}
+    </button>
+  </section>
+
+  <section class="matches__filters matches__filters--secondary">
+    <button
+      *ngFor="let filter of venueFilters"
+      type="button"
+      [class.matches__filter--active]="activeVenueFilter === filter"
+      (click)="setVenueFilter(filter)"
+    >
+      {{ filter }}
+    </button>
+  </section>
+
+  <section class="matches__grid">
+    <article class="matches__panel">
+      <h2>Kommende Spiele</h2>
+      <ul class="matches__list">
+        <li *ngFor="let match of upcomingMatches">
+          <div class="matches__main">
+            <strong>vs {{ match.opponent }}</strong>
+            <span>{{ match.competition }}</span>
+          </div>
+          <div class="matches__meta">
+            <span>{{ match.date }}</span>
+            <span>·</span>
+            <span>{{ match.time }}</span>
+            <span>·</span>
+            <span>{{ match.venue }}</span>
+            <span>·</span>
+            <span>{{ match.home ? 'Heim' : 'Auswärts' }}</span>
+          </div>
+        </li>
+      </ul>
+      <p *ngIf="upcomingMatches.length === 0" class="matches__empty">
+        Keine kommenden Spiele für diesen Filter.
+      </p>
+    </article>
+
+    <article class="matches__panel">
+      <h2>Letzte Ergebnisse</h2>
+      <ul class="matches__list">
+        <li *ngFor="let match of recentMatches" [attr.data-outcome]="match.outcome">
+          <div class="matches__main">
+            <strong>{{ match.result }} vs {{ match.opponent }}</strong>
+            <span>{{ match.competition }}</span>
+          </div>
+          <div class="matches__meta">
+            <span>{{ match.date }}</span>
+            <span>·</span>
+            <span>{{ match.venue }}</span>
+            <span>·</span>
+            <span>xG {{ match.xgFor }} : {{ match.xgAgainst }}</span>
+          </div>
+        </li>
+      </ul>
+      <p *ngIf="recentMatches.length === 0" class="matches__empty">
+        Keine Ergebnisse für diesen Filter.
+      </p>
+    </article>
+  </section>
+</section>

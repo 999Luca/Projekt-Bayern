@@ -1,0 +1,147 @@
+<section class="team">
+  <header class="team__hero">
+    <div>
+      <p class="team__eyebrow">Team Center</p>
+      <h1>Kader, Rollen und Leistungsdaten</h1>
+      <p>
+        Kader-Analyse mit Rollenverteilung, Formwerten und Scoring-Impact.
+        Datenstand: {{ lastUpdated }}.
+      </p>
+
+      <div class="team__controls">
+        <input
+          #searchBox
+          type="search"
+          placeholder="Suche Spieler, Position, Nation..."
+          (input)="setSearch(searchBox.value)"
+        />
+        <div class="team__filter-row">
+          <button
+            *ngFor="let filter of positionFilters"
+            type="button"
+            [class.team__filter--active]="activePositionFilter === filter"
+            (click)="setPositionFilter(filter)"
+          >
+            {{ filter }}
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="team__kpis">
+      <article class="team__kpi" *ngFor="let kpi of kpis">
+        <span>{{ kpi.label }}</span>
+        <strong>{{ kpi.value }}</strong>
+      </article>
+    </div>
+  </header>
+
+  <section class="team__grid">
+    <article class="team__panel">
+      <h2>Top Contributors</h2>
+      <table class="team__table">
+        <thead>
+          <tr>
+            <th>Spieler</th>
+            <th>Tore</th>
+            <th>Assists</th>
+            <th>Scorer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let player of topContributors">
+            <td>{{ player.name }}</td>
+            <td>{{ player.goals }}</td>
+            <td>{{ player.assists }}</td>
+            <td>{{ player.goals + player.assists }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="team__panel">
+      <h2>Verfügbarkeit</h2>
+      <ul class="team__availability">
+        <li *ngFor="let player of availabilityList">
+          <span>{{ player.name }}</span>
+          <span class="team__status" [attr.data-status]="player.status">{{ player.status }}</span>
+        </li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="team__panel">
+    <h2>Torhüter</h2>
+    <div class="team__cards">
+      <app-player-card
+        *ngFor="let player of byGoalkeepers"
+        [name]="player.name"
+        [position]="player.position"
+        [number]="player.number"
+        [nationality]="player.nationality"
+        [age]="player.age"
+        [goals]="player.goals"
+        [assists]="player.assists"
+        [formIndex]="player.formIndex"
+        [role]="player.role"
+      ></app-player-card>
+    </div>
+    <p *ngIf="byGoalkeepers.length === 0" class="team__empty">Keine Treffer für diesen Filter.</p>
+  </section>
+
+  <section class="team__panel">
+    <h2>Abwehr</h2>
+    <div class="team__cards">
+      <app-player-card
+        *ngFor="let player of byDefense"
+        [name]="player.name"
+        [position]="player.position"
+        [number]="player.number"
+        [nationality]="player.nationality"
+        [age]="player.age"
+        [goals]="player.goals"
+        [assists]="player.assists"
+        [formIndex]="player.formIndex"
+        [role]="player.role"
+      ></app-player-card>
+    </div>
+    <p *ngIf="byDefense.length === 0" class="team__empty">Keine Treffer für diesen Filter.</p>
+  </section>
+
+  <section class="team__panel">
+    <h2>Mittelfeld</h2>
+    <div class="team__cards">
+      <app-player-card
+        *ngFor="let player of byMidfield"
+        [name]="player.name"
+        [position]="player.position"
+        [number]="player.number"
+        [nationality]="player.nationality"
+        [age]="player.age"
+        [goals]="player.goals"
+        [assists]="player.assists"
+        [formIndex]="player.formIndex"
+        [role]="player.role"
+      ></app-player-card>
+    </div>
+    <p *ngIf="byMidfield.length === 0" class="team__empty">Keine Treffer für diesen Filter.</p>
+  </section>
+
+  <section class="team__panel">
+    <h2>Angriff</h2>
+    <div class="team__cards">
+      <app-player-card
+        *ngFor="let player of byAttack"
+        [name]="player.name"
+        [position]="player.position"
+        [number]="player.number"
+        [nationality]="player.nationality"
+        [age]="player.age"
+        [goals]="player.goals"
+        [assists]="player.assists"
+        [formIndex]="player.formIndex"
+        [role]="player.role"
+      ></app-player-card>
+    </div>
+    <p *ngIf="byAttack.length === 0" class="team__empty">Keine Treffer für diesen Filter.</p>
+  </section>
+</section>

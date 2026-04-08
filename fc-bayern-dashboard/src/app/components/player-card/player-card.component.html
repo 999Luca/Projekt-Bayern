@@ -1,0 +1,46 @@
+<article class="player-card" (click)="onOpenDetails()" role="button" tabindex="0" (keyup.enter)="onOpenDetails()">
+  <div class="player-card__image-wrap">
+    <img
+      class="player-card__image"
+      [src]="resolvedImageUrl"
+      [alt]="name"
+      loading="lazy"
+      (error)="onImageError($event)"
+    />
+    <div class="player-card__image-overlay">
+      <span class="player-card__image-number">#{{ number }}</span>
+      <span class="player-card__image-name">{{ name }}</span>
+    </div>
+  </div>
+
+  <div class="player-card__head">
+    <div>
+      <div class="player-card__meta">{{ position }}</div>
+    </div>
+  </div>
+
+  <div class="player-card__extra">
+    <span *ngIf="nationality">{{ nationality }}</span>
+    <span *ngIf="age">{{ age }} Jahre</span>
+  </div>
+
+  <div class="player-card__stats">
+    <div class="player-card__stat">
+      <span class="player-card__stat-label">Tore</span>
+      <span class="player-card__stat-value">{{ goals ?? '-' }}</span>
+    </div>
+    <div class="player-card__stat">
+      <span class="player-card__stat-label">Assists</span>
+      <span class="player-card__stat-value">{{ assists ?? '-' }}</span>
+    </div>
+    <div class="player-card__stat">
+      <span class="player-card__stat-label">Form</span>
+      <span class="player-card__stat-value">{{ formIndex ?? '-' }}/10</span>
+    </div>
+  </div>
+
+  <div *ngIf="role" class="player-card__badge">
+    <span class="player-card__badge-dot"></span>
+    <span>{{ role }}</span>
+  </div>
+</article>

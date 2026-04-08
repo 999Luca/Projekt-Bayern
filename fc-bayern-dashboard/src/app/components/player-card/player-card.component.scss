@@ -1,0 +1,150 @@
+.player-card {
+  background: #ffffff;
+  border-radius: 1rem;
+  padding: 0.75rem;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  border: 1px solid rgba(248, 113, 113, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  animation: cardReveal 0.55s ease both;
+}
+
+.player-card:hover {
+  transform: translateY(-4px) rotate(-0.4deg);
+  box-shadow: 0 20px 34px rgba(15, 23, 42, 0.14);
+}
+
+.player-card:focus-visible {
+  outline: 3px solid rgba(190, 24, 93, 0.3);
+  outline-offset: 2px;
+}
+
+.player-card__image-wrap {
+  border-radius: 0.9rem;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  min-height: 230px;
+  position: relative;
+  background: linear-gradient(140deg, #111827, #334155);
+}
+
+.player-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.player-card__image-overlay {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  padding: 0.65rem;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0));
+}
+
+.player-card__image-number {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #fff1f2;
+  background: rgba(190, 24, 93, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 0.5rem;
+  padding: 0.15rem 0.4rem;
+}
+
+.player-card__image-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffffff;
+  max-width: 70%;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+  text-align: right;
+}
+
+.player-card:hover .player-card__image {
+  transform: scale(1.04);
+}
+
+.player-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.player-card__meta {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #334155;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.player-card__extra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.player-card__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.player-card__stat {
+  background: #f8fafc;
+  border-radius: 0.6rem;
+  padding: 0.35rem 0.45rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.player-card__stat-label {
+  font-size: 0.65rem;
+  color: #6b7280;
+}
+
+.player-card__stat-value {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.player-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(248, 113, 113, 0.08);
+  color: #7f1d1d;
+}
+
+.player-card__badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #f97316;
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
